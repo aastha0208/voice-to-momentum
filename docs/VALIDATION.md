@@ -2,7 +2,7 @@
 
 ## Current evidence
 
-Browser demo flow was exercised during initial development. Syntax/build checks, mocked API forwarding, routing threshold/approval rules, clear/reset behavior, category restoration and separate product-area rendering have been checked. No real Jev evaluation has been completed. These checks do not establish model accuracy.
+Browser demo flow was exercised during initial development. Syntax/build checks, mocked API forwarding, routing threshold/approval rules, clear/reset behavior, category restoration and separate product-area rendering have been checked. The maintainer also exercised Live mode with a real Jev API key and reported CSV encoding and conversation reset issues that were fixed. A measured evaluation against human-reviewed labels is pending.
 
 ## First evaluation
 

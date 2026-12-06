@@ -8,7 +8,7 @@ Turn customer feedback excerpts into reviewable, configurable triage decisions.
 
 Voice To Momentum is a small product prototype exploring how Jev's typed judgments can support a PM's feedback workflow. Teams define feedback categories and destinations, inspect uncertainty, correct results, and export their decisions.
 
-> **Status:** In progress (early prototype). The local demo and routing logic have been checked. Live Jev request handling was tested with mocked responses, but real Jev outputs have not yet been validated. There are no published accuracy claims.
+> **Status:** Working local app. Demo mode and routing have been tested, and the maintainer exercised Live mode with a real Jev API key. The CSV encoding and conversation reset issues found during testing were fixed. A measured evaluation of Jev output quality is pending.
 
 ## Why build this?
 
