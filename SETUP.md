@@ -2,11 +2,11 @@
 
 ## 1. Start locally
 
-Install Node.js 20+ from https://nodejs.org/ if necessary. Extract this package and open a terminal in the `voice-to-momentum` folder.
+Install Node.js 20+ from https://nodejs.org/ if necessary. Clone the repository and open a terminal in the `voice-to-momentum` folder.
 
 ```bash
 node --version
-node scripts/local-server.mjs
+npm run dev
 ```
 
 Open http://localhost:3000. Stop with Ctrl+C. A different port is supported:
@@ -15,7 +15,7 @@ Open http://localhost:3000. Stop with Ctrl+C. A different port is supported:
 node scripts/local-server.mjs --port 3001
 ```
 
-No `npm install` is required. `npm run dev` is equivalent to the default start command.
+No dependency installation is required. `npm run dev` builds the worker and starts the local server.
 
 ## 2. Try the free demo
 
@@ -26,7 +26,7 @@ Try `examples/sample-feedback.csv` or `examples/sample-call.txt`. Review the pre
 ## 3. Enable live Jev
 
 1. Open https://console.typesafe.ai and obtain a TypeSafe API key.
-2. Check the account's current credit balance and billing terms. Live usage may cost money.
+2. Check the account's credit balance and [TypeSafe pricing](https://typesafe.ai/pricing). Live mode bills input tokens to the account associated with your key.
 3. In the app select **Live · Jev API**.
 4. Enter the key in the session-only password field. Do not place it in source, screenshots, issues, or commits.
 5. Choose a model. Default is `jev-latest`; use an available versioned ID for repeatable validation.
@@ -55,24 +55,6 @@ The UI does not read `.env` files; the key is entered in the app. No environment
 | Missing credit / HTTP 402 | Inspect your TypeSafe balance |
 | Port in use | Stop the other process or use `--port 3001` |
 | Refresh loses results | Expected; conversations and results are not persisted |
-
-## Prepare a GitHub repository
-
-This export intentionally excludes the hosted site's identity, deployment artifacts, source-access credentials and Git history. It is a standalone starter, not a GitHub repository already created for you.
-
-1. Create an empty GitHub repository named `voice-to-momentum` (or your preferred name).
-2. From this extracted folder:
-
-```bash
-git init
-git add .
-git commit -m "Initial Voice To Momentum setup"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/voice-to-momentum.git
-git push -u origin main
-```
-
-Replace `YOUR-USERNAME`. Review staged files before committing. Use your normal GitHub authentication; never put a token in the remote URL. Choose repository visibility deliberately and select a license if you want to permit reuse.
 
 ## Deployment builds
 

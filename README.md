@@ -16,7 +16,13 @@ Customer feedback arrives in different forms, while each team has its own catego
 
 It is a portfolio implementation of an existing product capability, not a claim to a new category. Built by Aastha Singh, with AI-assisted implementation.
 
-[Try the browser-only public demo](https://voice-to-momentum-demo.adeptwand64.chatgpt.site/) · Run the repository locally to try file uploads.
+## Why Jev?
+
+Feedback triage combines interpreting what a customer said with applying a team’s ownership and review rules. Jev handles the first part through typed questions. The app defines the available categories and areas and asks for explicit impact and follow-up judgments. Code applies the review threshold and maps categories to the team’s configured destinations. Reviewers can correct a category or approve a route.
+
+A general-purpose LLM with structured outputs could support the same design. Jev exposes choice and probability questions directly, so the integration uses those primitives. Switching providers would require translating the questions and answers while keeping the team’s review and routing rules in place.
+
+The app sends the excerpts once in a single Live request with four questions per item. TypeSafe bills the shared input once plus the input tokens for the questions, with no output-token charge. Changing a review threshold, correcting a category, or approving a route runs locally without another model call. See [TypeSafe pricing](https://typesafe.ai/pricing) for the current rate.
 
 ## Quick start
 
@@ -30,6 +36,8 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000). Choose **Discovery call**, then **Analyze conversation**. Demo mode works without an API key.
 
+To try an upload, open [the sample CSV](examples/sample-feedback.csv) or [the sample transcript](examples/sample-call.txt) in the app. Preview the file, choose the feedback column for CSV, and select up to 15 items with **Use selected excerpts** before analyzing.
+
 See [SETUP.md](SETUP.md) for live Jev setup and troubleshooting.
 
 ## What you can do
@@ -41,14 +49,14 @@ See [SETUP.md](SETUP.md) for live Jev setup and troubleshooting.
 - Inspect the question contract sent to Jev.
 - Review routing reasons; approve a route or reopen review.
 - Correct a category and restore the original result.
-- Clear the conversation and export CSV.
+- Clear the conversation and results, or export an Excel-compatible UTF-8 CSV.
 
 ## Two distinct modes
 
 | Mode | Assessment | Usage cost |
 | --- | --- | --- |
 | Demo | Local keyword heuristics; no model probabilities | No Jev charges |
-| Live | Actual Jev API request using your key | Consumes TypeSafe credits |
+| Live | Jev API request using your key | TypeSafe bills input tokens |
 
 Demo is an interface demonstration, not a simulation of Jev's reasoning or accuracy. Custom category names may not work meaningfully with its fixed keyword rules. Live failures are displayed, never silently replaced with demo outputs.
 
@@ -108,6 +116,7 @@ Preferences are saved in this browser's localStorage. The app does not persist n
 | `src/worker/` | Request routing, Jev proxy and shared decision rules |
 | `scripts/build-worker.mjs` | Builds the Node and Cloudflare Worker entry point and optionally a static demo |
 | `scripts/local-server.mjs` | Node development adapter |
+| `tests/` | Upload, CSV, routing, and analysis API checks |
 | `examples/` | Synthetic excerpts and provisional expected labels |
 | `docs/ARCHITECTURE.md` | Data flow and code responsibilities |
 | `docs/VALIDATION.md` | Model validation and routing checks |
