@@ -42,12 +42,14 @@ A Live analysis sends shared excerpts and four questions per item in one request
 
 For comparison, OpenAI lists **$0.10 per million uncached input tokens** and **$0.50 per million output tokens** for GPT-6 Luna at standard rates. It supports structured outputs, making it a relevant general-purpose alternative. [GPT-6 Luna documentation and pricing](https://developers.openai.com/api/docs/models/gpt-6-luna)
 
-| Illustrative workload | Jev | GPT-6 Luna |
-| --- | ---: | ---: |
-| 5,000 billable input tokens per analysis, with 1,000 billable output tokens for Luna | $0.00021 | $0.00100 |
-| 1,000 analyses at those assumptions | $0.21 | $1.00 |
+Anthropic lists **$0.10 per million uncached input tokens** and **$0.50 per million output tokens** for Claude Haiku 5.5 on prompts up to 100,000 tokens. Haiku is designed for high-volume tasks such as classification and routing. [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing)
 
-Under those assumptions, Jev’s API charge is **79% lower**. This is a list-price estimate using rates checked December 6, 2026. Actual cost depends on token counts, pricing tier, and retries. An end-to-end comparison would also count reviewer time and check that both models produce decisions of comparable quality.
+| Illustrative workload | Jev | GPT-6 Luna | Claude Haiku 5.5 |
+| --- | ---: | ---: | ---: |
+| 5,000 billable input tokens per analysis, with 1,000 billable output tokens for Luna and Haiku | $0.00021 | $0.00100 | $0.00100 |
+| 1,000 analyses at those assumptions | $0.21 | $1.00 | $1.00 |
+
+Under those assumptions, Jev’s estimated API charge is **79% lower** than either alternative. This is a list-price estimate using rates checked December 6, 2026. Actual cost depends on token counts, pricing tier, and retries. An end-to-end comparison would also count reviewer time and check whether the models produce decisions of comparable quality.
 
 ## How review and routing work
 
