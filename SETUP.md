@@ -21,6 +21,8 @@ No `npm install` is required. `npm run dev` is equivalent to the default start c
 
 Select a synthetic example and click Analyze conversation. All demo results initially require review. Correct a category, restore it, approve a route, reopen review, export CSV, and clear the conversation.
 
+Try `examples/sample-feedback.csv` or `examples/sample-call.txt`. Review the preview, choose the feedback column for CSV, select up to 15 excerpts and click **Use selected excerpts**. Analyze, approve a route and export the CSV.
+
 ## 3. Enable live Jev
 
 1. Open https://console.typesafe.ai and obtain a TypeSafe API key.
@@ -50,7 +52,7 @@ The UI does not read `.env` files; the key is entered in the app. No environment
 | Other / unclear in Demo | Keyword rules do not understand synonyms or context |
 | API key rejected | Check the key, organization, and account access |
 | Provider request fails | Check credits, selected model, provider status and request limits |
-| Missing credit / HTTP 402 | The current UI may show a generic provider error; inspect your TypeSafe balance |
+| Missing credit / HTTP 402 | Inspect your TypeSafe balance |
 | Port in use | Stop the other process or use `--port 3001` |
 | Refresh loses results | Expected; conversations and results are not persisted |
 
@@ -71,3 +73,7 @@ git push -u origin main
 ```
 
 Replace `YOUR-USERNAME`. Review staged files before committing. Use your normal GitHub authentication; never put a token in the remote URL. Choose repository visibility deliberately and select a license if you want to permit reuse.
+
+## Deployment builds
+
+`npm run build` emits the Worker at `dist/server/index.js` with its adjacent modules. The root Wrangler configuration builds the same entry point. `npm run build:demo` also creates a browser-only site in `dist/demo/` with Live mode disabled. Serve that directory at the site root using a static host.

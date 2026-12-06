@@ -1,0 +1,4 @@
+Customer: The integrations endpoint returns error 500. Our checkout is blocked.
+Support: Can you confirm when it started?
+Customer: It began after the upgrade this morning.
+Customer: Please add scheduled reporting exports. We spend two hours downloading them every Friday.

@@ -16,6 +16,8 @@ Customer feedback arrives in different forms, while each team has its own catego
 
 It is a portfolio implementation of an existing product capability, not a claim to a new category. Built by Aastha Singh, with AI-assisted implementation.
 
+[Try the browser-only public demo](https://voice-to-momentum-demo.adeptwand64.chatgpt.site/) · Run the repository locally to try file uploads.
+
 ## Quick start
 
 Requires **Node.js 20 or newer**. No dependency installation is needed.
@@ -33,6 +35,7 @@ See [SETUP.md](SETUP.md) for live Jev setup and troubleshooting.
 ## What you can do
 
 - Paste up to 15 feedback excerpts, separated by blank lines.
+- Upload a TXT, Markdown or CSV file up to 500 KB, preview its contents, and select up to 15 excerpts for triage.
 - Customize categories, destinations, and product areas.
 - Assess feedback category, product area, explicit impact, and follow-up need.
 - Inspect the question contract sent to Jev.
@@ -83,7 +86,7 @@ Human approval overrides the review conditions. An unclear or unmapped category 
 
 ## Evidence and limitations
 
-- One paragraph is one item. Full-transcript extraction and mixed-topic splitting are not implemented.
+- Pasted input treats each paragraph as one item. Uploads use the selected CSV column or deterministic transcript boundaries. Review the proposed items before running analysis.
 - Impact is a fixed rubric: Not stated, Minor friction, Repeated effort, Workflow blocked.
 - Custom categories have names and destinations, not editable detailed definitions yet.
 - Only categories are editable in results; product areas and impact are read-only outputs.
@@ -101,16 +104,18 @@ Preferences are saved in this browser's localStorage. The app does not persist n
 
 | Path | Purpose |
 | --- | --- |
-| `worker/index.js` | Embedded UI, decision definitions, routing logic and Jev proxy |
+| `src/frontend/` | UI, file preview, browser state and CSV import/export |
+| `src/worker/` | Request routing, Jev proxy and shared decision rules |
+| `scripts/build-worker.mjs` | Builds the Node and Cloudflare Worker entry point and optionally a static demo |
 | `scripts/local-server.mjs` | Node development adapter |
 | `examples/` | Synthetic excerpts and provisional expected labels |
 | `docs/ARCHITECTURE.md` | Data flow and code responsibilities |
 | `docs/VALIDATION.md` | Model validation and routing checks |
 | `docs/ROADMAP.md` | Candidate next steps |
 
-## Before showcasing live Jev
+## Verification
 
-Run the examples, manually review the labels, pin a model version, and publish measured results with limitations. See [validation guide](docs/VALIDATION.md).
+Run `npm run check`. The deterministic demo matched 14/16 category, 12/16 product area and 15/16 impact labels on a small synthetic smoke set. All 16 items began in human review. These are Demo results. Live upload plumbing was checked with mocked Jev responses, and live model quality on uploaded data remains to be measured. See the [validation guide](docs/VALIDATION.md) and [results CSV](examples/evaluation-results.csv).
 
 Official references: [TypeSafe quick start](https://docs.typesafe.ai/introduction/quickstart), [model documentation](https://docs.typesafe.ai/models).
 

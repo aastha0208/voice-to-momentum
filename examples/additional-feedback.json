@@ -1,0 +1,8 @@
+[
+  {"id":"outage","excerpt":"Reporting is broken after today's update. We cannot generate our report.","expected":{"category":"Bug","product_area":"Reporting","impact":"Workflow blocked"}},
+  {"id":"refund","excerpt":"Where can I check whether the billing refund arrived?","expected":{"category":"Question","product_area":"Billing","impact":"Not stated"}},
+  {"id":"slow","excerpt":"The reporting dashboard takes 30 seconds to open every morning. Please make it faster.","expected":{"category":"Enhancement","product_area":"Reporting","impact":"Repeated effort"}},
+  {"id":"webhook","excerpt":"Please add a webhook to the integrations page so our warehouse can get order updates.","expected":{"category":"New request","product_area":"Integrations","impact":"Not stated"}},
+  {"id":"vague","excerpt":"Something about this could be better.","expected":{"category":"Unclear","product_area":"Other / unclear","impact":"Not stated"}},
+  {"id":"billing-praise","excerpt":"The billing page is excellent. Thank you for making our invoices easier to find.","expected":{"category":"Praise","product_area":"Billing","impact":"Not stated"}}
+]

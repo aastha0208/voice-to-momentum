@@ -5,8 +5,11 @@
   "type": "module",
   "description": "Configurable customer feedback triage with optional Jev integration",
   "scripts": {
+    "build": "node scripts/build-worker.mjs",
+    "build:demo": "node scripts/build-worker.mjs --demo",
     "dev": "node scripts/local-server.mjs",
-    "check": "node --check worker/index.js"
+    "test": "node --test",
+    "check": "node --check src/worker/index.js && node --test"
   },
   "engines": {
     "node": ">=20"

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Voice To Momentum</title
+  ><link rel="stylesheet" href="/styles.css" />
+  <header>
+    <div class="brand"><span class="mark">↗</span>Voice To Momentum</div>
+    <span class="badge">Customer signals. Clear owners. Next steps.</span>
+  </header>
+  <main>
+    <div class="eyebrow">CUSTOMER SIGNALS → CLEAR NEXT STEPS</div>
+    <h1>Make every conversation useful.</h1>
+    <p>
+      Sort customer feedback into the categories and teams that make sense for
+      you.
+    </p>
+    <div class="layout">
+      <section>
+        <div class="card">
+          <div class="row between">
+            <h2>01 &nbsp; Bring the conversation</h2>
+            <span class="pill">Text-first workspace</span>
+          </div>
+          <label for="title">Conversation title</label
+          ><input
+            id="title"
+            autocomplete="off"
+            placeholder="e.g. Acme · Product discovery"
+          />
+          <section class="upload" aria-label="Import feedback">
+            <label for="upload-file">Upload feedback</label>
+            <div id="dropzone">
+              <input id="upload-file" type="file" accept=".txt,.md,.csv" />
+              <span class="muted"
+                >or drop a TXT, Markdown or CSV file here (up to 500 KB)</span
+              >
+            </div>
+            <p id="upload-error" class="error" role="alert"></p>
+            <section id="upload-preview" hidden aria-label="Upload preview">
+              <p id="upload-summary" role="status"></p>
+              <div id="csv-preview" hidden>
+                <label for="feedback-column">Feedback column</label>
+                <select id="feedback-column"></select>
+                <div id="csv-table" class="scroll"></div>
+              </div>
+              <details id="raw-preview" hidden>
+                <summary>Preview transcript text</summary>
+                <pre id="raw-text"></pre>
+              </details>
+              <fieldset>
+                <legend>Select excerpts to analyze</legend>
+                <div id="upload-items"></div>
+              </fieldset>
+              <button id="use-upload" type="button">
+                Use selected excerpts
+              </button>
+              <button id="clear-upload" type="button">Remove file</button>
+            </section>
+            <p id="upload-selection" class="muted" role="status"></p>
+          </section>
+          <label for="notes">Feedback items or meeting excerpts</label
+          ><textarea
+            id="notes"
+            autocomplete="off"
+            rows="10"
+            placeholder="Paste one feedback item per paragraph. Keep its context and exact wording."
+          ></textarea>
+          <p class="muted">
+            One item per blank-line-separated paragraph. Split mixed topics
+            before analysis; this version does not extract items automatically.
+          </p>
+          <div class="row samples">
+            <span class="muted">Try a synthetic example:</span
+            ><button data-sample="discovery">Discovery call</button
+            ><button data-sample="support">Support follow-up</button
+            ><button data-sample="ambiguous">Ambiguous feedback</button>
+          </div>
+          <div class="row between" style="margin-top: 22px">
+            <span id="count" class="muted"></span>
+            <div class="row">
+              <button id="clear" type="button">Clear conversation</button
+              ><button id="analyze" class="primary">
+                Analyze conversation ↗
+              </button>
+            </div>
+          </div>
+          <div id="status" role="status"></div>
+          <div id="error" role="alert"></div>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="total">0</b><span>Feedback items</span></div>
+          <div class="stat"><b id="review">0</b><span>Need review</span></div>
+          <div class="stat"><b id="teams">0</b><span>Destinations</span></div>
+        </div>
+        <div class="card">
+          <div class="row between">
+            <h2>02 &nbsp; Review & route</h2>
+            <button id="export" disabled>Export CSV ↓</button>
+          </div>
+          <div class="row" style="margin-bottom: 15px">
+            <select
+              id="filter"
+              autocomplete="off"
+              aria-label="Filter results"
+              style="width: auto"
+            >
+              <option value="all">All items</option>
+              <option value="review">Needs review</option></select
+            ><span id="provenance" class="muted">Nothing analyzed yet</span>
+          </div>
+          <div
+            id="routing-note"
+            class="notice"
+            style="margin-bottom: 14px"
+            hidden
+          >
+            Impact uses explicit evidence: Not stated → no concrete impact;
+            Minor friction → inconvenience; Repeated effort → recurring work;
+            Workflow blocked → an important task cannot be completed. Impact
+            does not control routing. Review applies when confidence is below
+            threshold, the category is unclear, or follow-up probability exceeds
+            50%. Approval overrides review until the category changes.
+          </div>
+          <div class="scroll" id="results">
+            <div class="empty">
+              Your feedback, organized.<br /><small
+                >Load an example or paste a conversation to begin.</small
+              >
+            </div>
+          </div>
+          <details id="contract-details" style="margin-top: 18px" hidden>
+            <summary>Inspect the decision contract</summary>
+            <pre
+              id="contract"
+              style="white-space: pre-wrap; font-size: 11px"
+            ></pre>
+          </details>
+        </div>
+      </section>
+      <aside>
+        <div class="card">
+          <h2>Workspace settings</h2>
+          <label for="mode">Analysis mode</label
+          ><select id="mode">
+            <option value="demo">Demo · local keyword rules</option>
+            <option value="live">Live · Jev API</option>
+          </select>
+          <p id="modehint" class="notice">
+            Demo runs locally using simple keyword rules. It is not Jev and does
+            not produce model probabilities.
+          </p>
+          <div id="keybox" hidden>
+            <label for="key">TypeSafe API key</label
+            ><input
+              id="key"
+              type="password"
+              autocomplete="off"
+              placeholder="Session only"
+            />
+            <p class="muted">
+              Sent through this app’s server to TypeSafe. Not saved. Only send
+              notes you are authorized to share.
+            </p>
+            <label for="model">Model</label
+            ><input id="model" value="jev-latest" />
+          </div>
+          <label for="threshold"
+            >Review threshold <span id="thresholdval">80%</span></label
+          ><input
+            id="threshold"
+            disabled
+            type="range"
+            min="50"
+            max="99"
+            value="80"
+          />
+          <p class="muted">
+            <span id="thresholdhint"
+              >Demo has no model confidence. Every item starts in review;
+              approve an item to assign its destination.</span
+            >
+          </p>
+        </div>
+        <div class="card">
+          <h2>Your categories & routes</h2>
+          <p class="muted">
+            Each category has a destination. Routing is applied by your rules,
+            not by the model.
+          </p>
+          <div class="row between muted">
+            <span>Category</span><span>Destination</span>
+          </div>
+          <div id="categories"></div>
+          <button id="add" style="width: 100%; margin-top: 10px">
+            + Add category</button
+          ><label for="areas">Product areas (one per line)</label
+          ><textarea id="areas" rows="5">
+Reporting
+Integrations
+Access & permissions
+Billing
+Other / unclear</textarea
+          ><button id="save" style="width: 100%; margin-top: 12px">
+            Save preferences
+          </button>
+          <p class="muted">
+            Preferences stay in this browser. Notes and results are not
+            persisted.
+          </p>
+        </div>
+        <div id="review-note" class="notice" hidden>
+          Human review comes first. Correct a category in the results to update
+          its route. Nothing is sent to another team automatically.
+        </div>
+      </aside>
+    </div>
+    <footer>
+      Built for thoughtful product teams · Jev provides judgments; your rules
+      determine the next step.
+    </footer>
+  </main>
+  <script type="module" src="/app.js"></script>
+</html>

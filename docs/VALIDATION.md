@@ -4,6 +4,12 @@
 
 Browser demo flow was exercised during initial development. Syntax/build checks, mocked API forwarding, routing threshold/approval rules, clear/reset behavior, category restoration and separate product-area rendering have been checked. The maintainer also exercised Live mode with a real Jev API key and reported CSV encoding and conversation reset issues that were fixed. A measured evaluation against human-reviewed labels is pending.
 
+## Current upload and Demo checks
+
+- `npm run check` covers parsing, CSV encoding, routing, the API contract and mocked provider failures.
+- `node scripts/evaluate-demo.mjs` regenerates the results CSV for 16 synthetic examples. Demo matched 14 category labels, 12 area labels and 15 impact labels. All 16 started in human review. Some labels are provisional and this is a smoke set, not an independent accuracy benchmark.
+- Both sample formats went through preview, selection, classification, review approval and CSV export in a simulated browser DOM. Live results for these checks were mocked. The earlier pre-upload version processed one live synthetic bug end to end with Jev 1.14.0.
+
 ## First evaluation
 
 1. Review provisional labels in `examples/synthetic-feedback.json`. Change them before running Jev if needed.
@@ -13,7 +19,7 @@ Browser demo flow was exercised during initial development. Syntax/build checks,
 5. Record expected versus actual category, area, impact and follow-up decision, plus model and settings.
 6. Inspect errors and adjust definitions; assess changes on fresh held-out examples.
 
-`examples/evaluation-results.csv` is an empty recording template. Follow-up probability is not directly a correctness score; choose an operational cutoff and compare to human labels.
+`examples/evaluation-results.csv` records the Demo smoke set. Record actual live results separately. Follow-up probability is not directly a correctness score; choose an operational cutoff and compare to human labels.
 
 ## Report
 
