@@ -8,7 +8,7 @@ Turn customer feedback excerpts into reviewable, configurable triage decisions.
 
 Voice To Momentum is a local app that uses Jev's typed judgments to help product teams triage customer feedback. Teams define feedback categories and destinations, inspect uncertainty, correct results, and export their decisions.
 
-> **Status:** Working local app. Demo mode and routing have been tested, and the maintainer exercised Live mode with a real Jev API key. The CSV encoding and conversation reset issues found during testing were fixed. A measured evaluation of Jev output quality is pending.
+> **Status:** Working local app. Demo mode and routing have been tested, and a Live Jev run on 16 synthetic examples is documented below.
 
 ## Why build this?
 
@@ -124,7 +124,9 @@ Preferences are saved in this browser's localStorage. The app does not persist n
 
 ## Verification
 
-Run `npm run check`. The deterministic demo matched 14/16 category, 12/16 product area and 15/16 impact labels on a small synthetic smoke set. All 16 items began in human review. These are Demo results. Live upload plumbing was checked with mocked Jev responses, and live model quality on uploaded data remains to be measured. See the [validation guide](docs/VALIDATION.md) and [results CSV](examples/evaluation-results.csv).
+Run `npm run check`. On a 16-item synthetic smoke set, [Demo mode](examples/evaluation-results.csv) matched 14 category, 12 product area, and 15 impact labels. All 16 items began in human review.
+
+On the same examples, [Live Jev 1.14.0](examples/live-evaluation-results.csv) matched 14 category, 16 product area, and 15 impact labels. It matched 8 of 10 available follow-up labels and sent 14 of 16 items to human review. These are agreement counts against provisional labels from one synthetic run. See the [validation guide](docs/VALIDATION.md) for settings and mismatches.
 
 Official references: [TypeSafe quick start](https://docs.typesafe.ai/introduction/quickstart), [model documentation](https://docs.typesafe.ai/models).
 

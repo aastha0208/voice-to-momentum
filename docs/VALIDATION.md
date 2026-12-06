@@ -2,7 +2,7 @@
 
 ## Current evidence
 
-Browser demo flow was exercised during initial development. Syntax/build checks, mocked API forwarding, routing threshold/approval rules, clear/reset behavior, category restoration and separate product-area rendering have been checked. The maintainer also exercised Live mode with a real Jev API key and reported CSV encoding and conversation reset issues that were fixed. A measured evaluation against human-reviewed labels is pending.
+Browser demo flow was exercised during initial development. Syntax/build checks, mocked API forwarding, routing threshold/approval rules, clear/reset behavior, category restoration and separate product-area rendering have been checked. The maintainer also exercised Live mode with a real Jev API key and reported CSV encoding and conversation reset issues that were fixed.
 
 ## Current upload and Demo checks
 
@@ -10,7 +10,23 @@ Browser demo flow was exercised during initial development. Syntax/build checks,
 - `node scripts/evaluate-demo.mjs` regenerates the results CSV for 16 synthetic examples. Demo matched 14 category labels, 12 area labels and 15 impact labels. All 16 started in human review. Some labels are provisional and this is a smoke set, not an independent accuracy benchmark.
 - Both sample formats went through preview, selection, classification, review approval and CSV export in a simulated browser DOM. Live results for these checks were mocked. The earlier pre-upload version processed one live synthetic bug end to end with Jev 1.14.0.
 
-## First evaluation
+## Live Jev smoke run
+
+The maintainer ran `node scripts/evaluate-live.mjs` with `jev-1.14.0` on the same 16 synthetic examples in two batches of 10 and 6 on December 6, 2026. Category confidence below 0.80, an unclear category, or follow-up probability above 0.50 triggered human review. The results were recorded before any manual corrections. [Live results CSV](../examples/live-evaluation-results.csv)
+
+| Measure | Agreement or count |
+| --- | --- |
+| Category | 14/16 |
+| Product area | 16/16 |
+| Impact | 15/16 |
+| Follow-up | 8/10 labeled examples |
+| Sent to human review | 14/16 |
+
+Jev labeled filter presets as New request instead of Enhancement and vague feedback as Complaint instead of Unclear. It labeled the dashboard delay as Minor friction instead of Repeated effort. For the invoice question and awkward filter button, follow-up exceeded 0.50 despite provisional labels of false. All five items with a mismatch went to human review. The two remaining items both routed to Customer success and matched the available labels.
+
+This single run measures agreement with provisional synthetic labels. Six examples lack follow-up labels and are excluded from that metric. A held-out evaluation against reviewed labels is still pending.
+
+## Next evaluation
 
 1. Review provisional labels in `examples/synthetic-feedback.json`. Change them before running Jev if needed.
 2. Make category definitions unambiguous; do not force a definitive answer where evidence is insufficient.
@@ -19,7 +35,7 @@ Browser demo flow was exercised during initial development. Syntax/build checks,
 5. Record expected versus actual category, area, impact and follow-up decision, plus model and settings.
 6. Inspect errors and adjust definitions; assess changes on fresh held-out examples.
 
-`examples/evaluation-results.csv` records the Demo smoke set. Record actual live results separately. Follow-up probability is not directly a correctness score; choose an operational cutoff and compare to human labels.
+`examples/evaluation-results.csv` records the Demo smoke set. Save future Live runs separately and compare follow-up probabilities to human labels using a defined cutoff.
 
 ## Report
 
