@@ -16,17 +16,17 @@ Customer feedback arrives in different forms, while each team has its own catego
 
 It is a portfolio implementation of an existing product capability, not a claim to a new category. Built by Aastha Singh, with AI-assisted implementation.
 
-Live private app: https://voice-to-momentum.adeptwand64.chatgpt.site (owner access required).
-
 ## Quick start
 
-Requires **Node.js 20 or newer**. No dependencies or installation step.
+Requires **Node.js 20 or newer**. No dependency installation is needed.
 
 ```bash
-node scripts/local-server.mjs
+git clone https://github.com/aastha0208/voice-to-momentum.git
+cd voice-to-momentum
+npm run dev
 ```
 
-Open **http://localhost:3000**. Choose **Discovery call**, then **Analyze conversation**. Demo mode makes no Jev API calls.
+Open [http://localhost:3000](http://localhost:3000). Choose **Discovery call**, then **Analyze conversation**. Demo mode works without an API key.
 
 See [SETUP.md](SETUP.md) for live Jev setup and troubleshooting.
 
