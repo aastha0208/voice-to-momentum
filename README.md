@@ -10,6 +10,35 @@ Voice To Momentum is a local app that uses Jev's typed judgments to help product
 
 > **Status:** Working local app. Demo mode and routing have been tested, and a Live Jev run on 16 synthetic examples is documented below.
 
+## Quick start
+
+You need Git and **Node.js 20 or newer**. The app has no package dependencies.
+
+```bash
+git clone https://github.com/aastha0208/voice-to-momentum.git
+cd voice-to-momentum
+npm run dev
+```
+
+1. Open [http://localhost:3000](http://localhost:3000) while the server is running.
+2. Leave **Analysis mode** on **Demo · local keyword rules**. Demo runs without an API key.
+3. Click **Discovery call**, then **Analyze conversation**. In **Review & route**, you can correct a category, approve a route, and click **Export CSV** to save the results.
+
+Stop the server with **Ctrl+C**. If port 3000 is busy, run `npm run dev -- --port 3001` and open [http://localhost:3001](http://localhost:3001).
+
+### Analyze your own feedback
+
+- **Paste text.** Put one feedback item in each paragraph, separated by a blank line.
+- **Upload a file.** Choose a UTF-8 TXT, Markdown, or CSV file up to 500 KB. Try the [sample CSV](examples/sample-feedback.csv) or [sample transcript](examples/sample-call.txt). For CSV, choose the column that contains the feedback. Select up to 15 items and click **Use selected excerpts**.
+
+Click **Analyze conversation** when the item counter shows the excerpts you want to review. Export any results you want to keep before refreshing or clicking **Clear conversation**.
+
+### Use Live Jev
+
+Set **Analysis mode** to **Live · Jev API**, enter your own TypeSafe API key in the app, and click **Analyze conversation**. A successful run shows **Live Jev** and the model version above the results. Live calls use your TypeSafe credits and send the selected text to TypeSafe. Try one of the synthetic examples for your first run.
+
+See the [setup guide](SETUP.md) for API key setup and troubleshooting.
+
 ## Why build this?
 
 Customer feedback arrives in different forms, while each team has its own categories and ownership rules. This project explores a configurable workflow where AI assesses the evidence and explicit application rules determine whether an item needs review or receives a destination.
@@ -23,22 +52,6 @@ Feedback triage combines interpreting what a customer said with applying a team�
 A general-purpose LLM with structured outputs could support the same design. Jev exposes choice and probability questions directly, so the integration uses those primitives. Switching providers would require translating the questions and answers while keeping the team’s review and routing rules in place.
 
 The app sends the excerpts once in a single Live request with four questions per item. TypeSafe bills the shared input once plus the input tokens for the questions, with no output-token charge. Changing a review threshold, correcting a category, or approving a route runs locally without another model call. See [TypeSafe pricing](https://typesafe.ai/pricing) for the current rate.
-
-## Quick start
-
-Requires **Node.js 20 or newer**. No dependency installation is needed.
-
-```bash
-git clone https://github.com/aastha0208/voice-to-momentum.git
-cd voice-to-momentum
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000). Choose **Discovery call**, then **Analyze conversation**. Demo mode works without an API key.
-
-To try an upload, open [the sample CSV](examples/sample-feedback.csv) or [the sample transcript](examples/sample-call.txt) in the app. Preview the file, choose the feedback column for CSV, and select up to 15 items with **Use selected excerpts** before analyzing.
-
-See [SETUP.md](SETUP.md) for live Jev setup and troubleshooting.
 
 ## What you can do
 
