@@ -4,8 +4,6 @@ Voice To Momentum helps product teams turn customer feedback into decisions they
 
 The product decision is to keep **interpretation, routing, and approval separate**. Jev assesses what the customer said. The app applies the team’s review and ownership rules. A reviewer can correct a category or approve a route. Destinations are routing labels recorded in the app and CSV.
 
-Built by Aastha Singh.
-
 ## Quick start
 
 You need Git and Node.js 20 or newer. There are no package dependencies to install.
