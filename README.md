@@ -1,18 +1,14 @@
 # Voice To Momentum
 
-![Status: in progress](https://img.shields.io/badge/status-in%20progress-orange)
+Voice To Momentum helps product teams turn customer feedback into decisions they can review and hand off. Paste feedback or upload a file, assess each excerpt against your team’s categories, and export the original wording alongside the proposed destination.
 
-**Customer signals. Clear owners. Next steps.**
+The product decision is to keep **interpretation, routing, and approval separate**. Jev assesses what the customer said. The app applies the team’s review and ownership rules. A reviewer can correct a category or approve a route. Destinations are routing labels recorded in the app and CSV.
 
-Turn customer feedback excerpts into reviewable, configurable triage decisions.
-
-Voice To Momentum is a local app that uses Jev's typed judgments to help product teams triage customer feedback. Teams define feedback categories and destinations, inspect uncertainty, correct results, and export their decisions.
-
-> **Status:** Working local app. Demo mode and routing have been tested, and a Live Jev run on 16 synthetic examples is documented below.
+Built by Aastha Singh.
 
 ## Quick start
 
-You need Git and **Node.js 20 or newer**. The app has no package dependencies.
+You need Git and Node.js 20 or newer. There are no package dependencies to install.
 
 ```bash
 git clone https://github.com/aastha0208/voice-to-momentum.git
@@ -20,128 +16,76 @@ cd voice-to-momentum
 npm run dev
 ```
 
-1. Open [http://localhost:3000](http://localhost:3000) while the server is running.
-2. Leave **Analysis mode** on **Demo · local keyword rules**. Demo runs without an API key.
-3. Click **Discovery call**, then **Analyze conversation**. In **Review & route**, you can correct a category, approve a route, and click **Export CSV** to save the results.
+1. Open [http://localhost:3000](http://localhost:3000). Leave **Analysis mode** on **Demo · local keyword rules** to try the workflow without an API key.
+2. Click **Discovery call**, then **Analyze conversation**. Each Demo result starts in human review.
+3. In **Review & route**, correct a category or approve its route, then click **Export CSV** to save the results for Excel.
+
+For your own feedback, paste one item per paragraph or upload a UTF-8 TXT, Markdown, or CSV file up to 500 KB. Try the [sample CSV](examples/sample-feedback.csv) or [sample transcript](examples/sample-call.txt). For CSV, choose the feedback column. In the upload preview, select up to 15 excerpts and click **Use selected excerpts** before analyzing. Markdown headings stay in the raw preview and serve as section breaks.
+
+To try real model judgments, switch to **Live · Jev API**, enter your own TypeSafe API key in the app, and analyze a synthetic example. A successful run shows **Live Jev** and the model version. Live calls use your TypeSafe credits and send the selected text to TypeSafe. [Setup and troubleshooting](SETUP.md)
 
 Stop the server with **Ctrl+C**. If port 3000 is busy, run `npm run dev -- --port 3001` and open [http://localhost:3001](http://localhost:3001).
 
-### Analyze your own feedback
-
-- **Paste text.** Put one feedback item in each paragraph, separated by a blank line.
-- **Upload a file.** Choose a UTF-8 TXT, Markdown, or CSV file up to 500 KB. Try the [sample CSV](examples/sample-feedback.csv) or [sample transcript](examples/sample-call.txt). For CSV, choose the column that contains the feedback. Select up to 15 items and click **Use selected excerpts**.
-
-Click **Analyze conversation** when the item counter shows the excerpts you want to review. Export any results you want to keep before refreshing or clicking **Clear conversation**.
-
-### Use Live Jev
-
-Set **Analysis mode** to **Live · Jev API**, enter your own TypeSafe API key in the app, and click **Analyze conversation**. A successful run shows **Live Jev** and the model version above the results. Live calls use your TypeSafe credits and send the selected text to TypeSafe. Try one of the synthetic examples for your first run.
-
-See the [setup guide](SETUP.md) for API key setup and troubleshooting.
-
-## Why build this?
-
-Customer feedback arrives in different forms, while each team has its own categories and ownership rules. This project explores a configurable workflow where AI assesses the evidence and explicit application rules determine whether an item needs review or receives a destination.
-
-It is a portfolio implementation of an existing product capability, not a claim to a new category. Built by Aastha Singh, with AI-assisted implementation.
-
 ## Why Jev?
 
-Feedback triage combines interpreting what a customer said with applying a team’s ownership and review rules. Jev handles the first part through typed questions. The app defines the available categories and areas and asks for explicit impact and follow-up judgments. Code applies the review threshold and maps categories to the team’s configured destinations. Reviewers can correct a category or approve a route.
+A reviewer needs to know the feedback category, the product area, the impact the customer described, and whether more information is needed. Those judgments feed the same review workflow even when teams change their categories or ownership rules. I chose Jev because its API expresses those questions directly.
 
-A general-purpose LLM with structured outputs could support the same design. Jev exposes choice and probability questions directly, so the integration uses those primitives. Switching providers would require translating the questions and answers while keeping the team’s review and routing rules in place.
-
-The app sends the excerpts once in a single Live request with four questions per item. TypeSafe bills the shared input once plus the input tokens for the questions, with no output-token charge. Changing a review threshold, correcting a category, or approving a route runs locally without another model call. See [TypeSafe pricing](https://typesafe.ai/pricing) for the current rate.
-
-## What you can do
-
-- Paste up to 15 feedback excerpts, separated by blank lines.
-- Upload a TXT, Markdown or CSV file up to 500 KB, preview its contents, and select up to 15 excerpts for triage.
-- Customize categories, destinations, and product areas.
-- Assess feedback category, product area, explicit impact, and follow-up need.
-- Inspect the question contract sent to Jev.
-- Review routing reasons; approve a route or reopen review.
-- Correct a category and restore the original result.
-- Clear the conversation and results, or export an Excel-compatible UTF-8 CSV.
-
-## Two distinct modes
-
-| Mode | Assessment | Usage cost |
+| Decision | General-purpose LLM with structured outputs | Jev in Voice To Momentum |
 | --- | --- | --- |
-| Demo | Local keyword heuristics; no model probabilities | No Jev charges |
-| Live | Jev API request using your key | TypeSafe bills input tokens |
+| Define the output | The app supplies a schema for the fields and allowed values, plus instructions for how to interpret the excerpt. | The app defines three `choice` questions for category, area, and impact, plus a `noul` question for follow-up. Category and area choices come from the team’s settings. |
+| Use uncertainty in review | The schema can carry uncertainty fields. The application still needs a reliable way to obtain and evaluate those signals. | Jev returns category confidence and a follow-up probability that the app can use as explicit review inputs. |
+| Extend the workflow | A general-purpose model can also generate summaries, explanations, or draft responses within the same integration. | The integration stays focused on decisions. A provider change would require adapting the question and answer contract, while review and routing rules could carry over. |
 
-Demo is an interface demonstration, not a simulation of Jev's reasoning or accuracy. Custom category names may not work meaningfully with its fixed keyword rules. Live failures are displayed, never silently replaced with demo outputs.
+This makes Jev a better architectural fit for the current workflow. The app gets the decision fields it needs, and a team can change a review threshold or destination without paying for another model call. The Live run below measures Jev against provisional labels. Comparative model quality remains unmeasured.
 
-## How it works
+### Cost per analysis
 
-```mermaid
-flowchart TD
-  A["Excerpts and configuration"] --> B{"Mode"}
-  B -->|Demo| C["Local keyword rules"]
-  B -->|Live| D["Server calls Jev"]
-  D --> E["Category, area, impact, follow-up"]
-  E --> F{"Review conditions"}
-  C --> G["Human review"]
-  F -->|Any apply| G
-  F -->|None apply| H["Configured destination"]
-  G --> I["Human correction and approval"]
-  I --> H
-  H --> J["CSV export"]
-```
+A Live analysis sends shared excerpts and four questions per item in one request. TypeSafe bills the shared text once, plus the input tokens for the questions. Jev’s published rate is **$0.042 per million input tokens**, with free output. [TypeSafe pricing](https://typesafe.ai/pricing)
 
-Jev uses `choice` for category, product area and impact, and `noul` for follow-up probability. The current app does not use Jev's `score` primitive.
+For comparison, OpenAI lists **$0.10 per million uncached input tokens** and **$0.50 per million output tokens** for GPT-6 Luna at standard rates. It supports structured outputs, making it a relevant general-purpose alternative. [GPT-6 Luna documentation and pricing](https://developers.openai.com/api/docs/models/gpt-6-luna)
 
-## Routing policy
+| Illustrative workload | Jev | GPT-6 Luna |
+| --- | ---: | ---: |
+| 5,000 billable input tokens per analysis, with 1,000 billable output tokens for Luna | $0.00021 | $0.00100 |
+| 1,000 analyses at those assumptions | $0.21 | $1.00 |
 
-An unapproved item requires review when any of these apply:
+Under those assumptions, Jev’s API charge is **79% lower**. This is a list-price estimate using rates checked December 6, 2026. Actual cost depends on token counts, pricing tier, and retries. An end-to-end comparison would also count reviewer time and check that both models produce decisions of comparable quality.
 
-1. It came from Demo mode.
-2. Category confidence is below the configured threshold.
-3. Category is `Unclear`.
-4. Follow-up probability is above 0.5.
+## How review and routing work
 
-Otherwise, category maps to its configured destination. Missing destination mappings fall back to Human review. Impact and product-area confidence do **not** currently gate routing. Threshold changes affect existing results without a new API call.
+With the default Live review threshold of **80%**, an unapproved item goes to human review when category confidence is below that threshold, the category is `Unclear`, or follow-up probability exceeds **50%**. Otherwise, the app uses the category’s configured destination. A missing destination also sends the item to human review.
 
-Human approval overrides the review conditions. An unclear or unmapped category must first be corrected. Changing or restoring a category clears approval. Routing assigns a label only: no ticket is created and no external team is notified.
+A reviewer can correct the category and approve a mapped destination. Changing or restoring a category clears approval. The app retains the original model confidence after an edit. Product area and impact remain read-only fields for the reviewer to inspect.
 
-## Evidence and limitations
+Raw upload files stay in the browser. Live mode sends selected excerpts and the decision questions to TypeSafe through the app server. Browser storage holds preferences. Refreshing or clearing the conversation discards the upload preview and results, so export any decisions you want to keep first. [Architecture and data flow](docs/ARCHITECTURE.md)
 
-- Pasted input treats each paragraph as one item. Uploads use the selected CSV column or deterministic transcript boundaries. Review the proposed items before running analysis.
-- Impact is a fixed rubric: Not stated, Minor friction, Repeated effort, Workflow blocked.
-- Custom categories have names and destinations, not editable detailed definitions yet.
-- Only categories are editable in results; product areas and impact are read-only outputs.
-- Source excerpts are preserved, but field-level evidence spans and generated rationales are not extracted.
-- A model probability is not proof of correctness. Default thresholds are not validated.
-- Editing a category retains the original model confidence; it is not a new assessment of the edited category. Explicit approval is the human decision.
-- Results do not retain a complete historical configuration snapshot. Export before changing configuration or starting another analysis.
-- No transcript persistence, integrations, commitment verification, authentication implementation, or evaluation dashboard is included.
+## What the evaluation showed
 
-## Privacy
+The same 16 synthetic examples were run through Demo rules and Live Jev 1.14.0. Counts below show agreement with provisional labels.
 
-Preferences are saved in this browser's localStorage. The app does not persist notes, results or API keys. Live mode sends excerpts and question definitions through the server to TypeSafe; do not assume the hosting provider or TypeSafe has zero retention. The server does not explicitly log request payloads. The local server is for development, not a hardened public deployment.
+| Measure | Demo | Live Jev 1.14.0 |
+| --- | ---: | ---: |
+| Category | 14/16 | 14/16 |
+| Product area | 12/16 | 16/16 |
+| Impact | 15/16 | 15/16 |
+| Follow-up | — | 8/10 labeled items |
+| Sent to human review | 16/16 | 14/16 |
+
+**All five Live items with a mismatch went to human review.** The policy surfaced those five cases while still asking a person to review most of the batch. The next evaluation should measure whether review volume can come down on a held-out set without more incorrect items bypassing review.
+
+The run used synthetic examples and provisional labels. Review the method and mismatches in the [validation guide](docs/VALIDATION.md). Raw counts are available in the [Demo results](examples/evaluation-results.csv) and [Live results](examples/live-evaluation-results.csv).
 
 ## Repository guide
 
 | Path | Purpose |
 | --- | --- |
-| `src/frontend/` | UI, file preview, browser state and CSV import/export |
-| `src/worker/` | Request routing, Jev proxy and shared decision rules |
-| `scripts/build-worker.mjs` | Builds the Node and Cloudflare Worker entry point and optionally a static demo |
-| `scripts/local-server.mjs` | Node development adapter |
-| `tests/` | Upload, CSV, routing, and analysis API checks |
-| `examples/` | Synthetic excerpts and provisional expected labels |
-| `docs/ARCHITECTURE.md` | Data flow and code responsibilities |
-| `docs/VALIDATION.md` | Model validation and routing checks |
-| `docs/ROADMAP.md` | Candidate next steps |
+| [src/frontend/](src/frontend) | Browser UI, file preview, session state, and CSV import and export |
+| [src/worker/](src/worker) | Jev request handling, asset serving, and shared routing rules |
+| [scripts/](scripts) | Local server, build, and evaluation runners |
+| [tests/](tests) | Upload, CSV, routing, and API contract checks |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | Proposed improvements |
 
-## Verification
-
-Run `npm run check`. On a 16-item synthetic smoke set, [Demo mode](examples/evaluation-results.csv) matched 14 category, 12 product area, and 15 impact labels. All 16 items began in human review.
-
-On the same examples, [Live Jev 1.14.0](examples/live-evaluation-results.csv) matched 14 category, 16 product area, and 15 impact labels. It matched 8 of 10 available follow-up labels and sent 14 of 16 items to human review. These are agreement counts against provisional labels from one synthetic run. See the [validation guide](docs/VALIDATION.md) for settings and mismatches.
-
-Official references: [TypeSafe quick start](https://docs.typesafe.ai/introduction/quickstart), [model documentation](https://docs.typesafe.ai/models).
+Run `npm run check` for the syntax check and test suite. Build instructions are in the [setup guide](SETUP.md).
 
 ## License
 
