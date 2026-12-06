@@ -64,7 +64,7 @@ This export intentionally excludes the hosted site's identity, deployment artifa
 ```bash
 git init
 git add .
-git commit -m "Initial Voice To Momentum prototype"
+git commit -m "Initial Voice To Momentum setup"
 git branch -M main
 git remote add origin https://github.com/YOUR-USERNAME/voice-to-momentum.git
 git push -u origin main
