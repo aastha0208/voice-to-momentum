@@ -2,6 +2,7 @@
   "name": "voice-to-momentum",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Configurable customer feedback triage with optional Jev integration",
   "scripts": {

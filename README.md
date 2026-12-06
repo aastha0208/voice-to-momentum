@@ -145,4 +145,4 @@ Official references: [TypeSafe quick start](https://docs.typesafe.ai/introductio
 
 ## License
 
-No open-source license has been selected. Public visibility alone does not grant a general reuse license; choose one before presenting this as open-source software.
+Voice To Momentum is licensed under the [MIT License](LICENSE).
