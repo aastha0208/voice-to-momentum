@@ -1,4 +1,4 @@
-import { needsReview, destination, questions, demo } from "./routing.js";
+import { needsReview, destination, decisionRequest, demo } from "./routing.js";
 import { encodeCsv } from "./csv.js";
 import { bindUploads } from "./upload-ui.js";
 import { MAX_ANALYSIS_ITEMS } from "./uploads.js";
@@ -330,7 +330,7 @@ $("analyze").onclick = async () => {
   if (!c.cats.some((x) => x[0] === "Unclear")) {
     c.cats.push(["Unclear", "Human review"]);
   }
-  const q = questions(texts, c);
+  const decision = decisionRequest(texts, c);
   $("analyze").disabled = true;
   $("clear").disabled = true;
   $("status").textContent = "Analyzing…";
@@ -347,8 +347,7 @@ $("analyze").onclick = async () => {
         body: JSON.stringify({
           key: $("key").value.trim(),
           model: $("model").value.trim(),
-          state: { excerpts: texts },
-          questions: q,
+          ...decision,
         }),
       });
       const data = await res.json();
@@ -381,7 +380,7 @@ $("analyze").onclick = async () => {
     }
     $("contract").textContent = JSON.stringify(
       {
-        questions: q,
+        questions: decision.questions,
         routing:
           "Category → configured destination; uncertainty or follow-up → Human review",
       },

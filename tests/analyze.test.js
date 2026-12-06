@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createWorker } from "../src/worker/index.js";
-import { destination, questions } from "../src/worker/routing.js";
+import { destination, decisionRequest } from "../src/worker/routing.js";
 import { encodeCsv, parseCsv } from "../src/frontend/csv.js";
 import { inspectUpload } from "../src/frontend/uploads.js";
 
@@ -19,8 +19,7 @@ const excerpt =
 const payload = {
   key: "test-key",
   model: "jev-test",
-  state: { excerpts: [excerpt] },
-  questions: questions([excerpt], config),
+  ...decisionRequest([excerpt], config),
 };
 const post = (body) =>
   new Request(origin + "/api/analyze", { method: "POST", body });
@@ -53,7 +52,7 @@ test("uploaded multiline item survives live proxy, routing and approved CSV", as
   );
   const result = await worker.fetch(
     post(
-      JSON.stringify({ ...payload, state: { excerpts: [input.rows[0][0]] } }),
+      JSON.stringify({ ...payload, ...decisionRequest([input.rows[0][0]], config) }),
     ),
   );
   assert.equal(result.status, 200);
@@ -70,6 +69,24 @@ test("uploaded multiline item survives live proxy, routing and approved CSV", as
   assert.deepEqual(parseCsv(csv), [
     [excerpt, "Engineering triage", "jev-test", "true"],
   ]);
+});
+
+test("each decision question names its matching excerpt explicitly", () => {
+  const texts = ["Please add scheduled reports.", excerpt, "Where is my invoice?"];
+  const { state, questions } = decisionRequest(texts, config);
+  assert.deepEqual(state.excerpts, [
+    `Feedback item F1\n${texts[0]}`,
+    `Feedback item F2\n${texts[1]}`,
+    `Feedback item F3\n${texts[2]}`,
+  ]);
+  for (const [index] of texts.entries()) {
+    for (const field of ["category", "area", "impact", "followup"]) {
+      assert.match(
+        questions[`${field}_${index}`].instructions,
+        new RegExp(`labeled "Feedback item F${index + 1}"`),
+      );
+    }
+  }
 });
 
 test("invalid, oversized and non-POST requests stay local", async () => {

@@ -13,7 +13,7 @@ export function validateFile(file) {
   return extension;
 }
 
-export function splitTranscript(text) {
+export function splitTranscript(text, { markdown = false } = {}) {
   const turns = [];
   let current = [];
   function finishTurn() {
@@ -25,9 +25,11 @@ export function splitTranscript(text) {
     .replace(/^\uFEFF/, "")
     .replace(/\r\n?/g, "\n")
     .split("\n")) {
+    const heading = /^ {0,3}#{1,6}(?:\s|$)/.test(line);
     const startsItem =
-      /^(?:\s{0,3}#{1,6}\s|\s*(?:[-*•]|\d+[.)])\s|\s*\[?\d{1,2}:\d{2}(?::\d{2})?\]?\s|\s*[\p{L}][\p{L}\p{N} ._'’-]{0,30}:\s)/u;
-    if (!line.trim() || startsItem.test(line)) finishTurn();
+      /^(?:\s*(?:[-*•]|\d+[.)])\s|\s*\[?\d{1,2}:\d{2}(?::\d{2})?\]?\s|\s*[\p{L}][\p{L}\p{N} ._'’-]{0,30}:\s)/u;
+    if (!line.trim() || heading || startsItem.test(line)) finishTurn();
+    if (markdown && heading) continue;
     if (line.trim()) current.push(line);
   }
   finishTurn();
@@ -36,7 +38,7 @@ export function splitTranscript(text) {
 
 export function inspectUpload(extension, text) {
   if (extension !== "csv") {
-    const excerpts = splitTranscript(text);
+    const excerpts = splitTranscript(text, { markdown: extension === "md" });
     if (!excerpts.length) throw new Error("No text found in this file.");
     return { excerpts };
   }

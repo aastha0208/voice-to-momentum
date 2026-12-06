@@ -13,7 +13,7 @@ Voice To Momentum runs with Node.js 20+ and no package dependencies. The build s
 ## Data flow
 
 1. Paste feedback or open a local TXT, MD or CSV file up to 500 KB. The browser previews transcript text and detected items, or CSV headers, row count and sample rows.
-2. Choose a CSV feedback column or transcript excerpts and select up to 15 items. Multiline CSV values stay together. The transcript splitter uses paragraphs, speaker turns, timestamps, headings and bullets.
+2. Choose a CSV feedback column or transcript excerpts and select up to 15 items. Multiline CSV values stay together. The transcript splitter uses paragraphs, speaker turns, timestamps and bullets. Markdown headings written with `#` mark section breaks and stay visible in the raw preview.
 3. Demo evaluates selected excerpts locally. Live sends those excerpts as shared `state.excerpts` and four typed questions per item through `POST /api/analyze`. The Worker caps the request body at 150 KB and forwards valid requests to TypeSafe with a 45-second timeout. Raw files stay in the browser.
 4. The browser validates the response fields, renders review state and applies the category-to-destination rules. A human can correct the category, approve or reopen review, and export a UTF-8 CSV with a byte-order mark for Excel. Approval records a routing decision.
 5. Only preferences are saved in browser storage. Refreshing or clearing the conversation discards preview and results.

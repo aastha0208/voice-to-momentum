@@ -29,6 +29,24 @@ test("validates file types and size", () => {
   );
 });
 
+test("Markdown headings separate excerpts without becoming feedback items", () => {
+  const markdown = [
+    "# Reporting feedback",
+    "- Please let our team save dashboard filter presets.",
+    "- The daily report shows a blank chart.",
+    "## Workspace feedback",
+    "- Where can I review pending invitations?",
+    "- The dashboard feels a little off.",
+  ].join("\r\n");
+  assert.deepEqual(inspectUpload("md", markdown).excerpts, [
+    "- Please let our team save dashboard filter presets.",
+    "- The daily report shows a blank chart.",
+    "- Where can I review pending invitations?",
+    "- The dashboard feels a little off.",
+  ]);
+  assert.throws(() => inspectUpload("md", "# Heading only"), /No text found/);
+});
+
 test("sample CSV and transcript support demo triage through export", async () => {
   const config = {
     threshold: 0.8,
