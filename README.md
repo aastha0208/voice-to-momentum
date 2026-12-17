@@ -1,4 +1,5 @@
 # Voice To Momentum
+**A product discovery and customer-feedback triage tool with AI-assisted classification, human review, and product routing.**
 
 Voice To Momentum helps product teams turn customer feedback into decisions they can review and hand off. Paste feedback or upload a file, assess each excerpt against your team’s categories, and export the original wording alongside the proposed destination.
 
